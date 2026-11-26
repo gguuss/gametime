@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1117">
+  <title>GameTime — Board Game Turn Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Setup Screen -->
+    <main id="setup-view" class="view">
+      <header class="setup-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 1.5"></path>
+            <path d="M9 2h6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>GameTime</h1>
+          <p class="subtitle">Track turn duration for every player</p>
+        </div>
+      </header>
+
+      <form id="setup-form" class="setup-form" novalidate>
+        <section class="card" aria-labelledby="player-count-heading">
+          <div class="stepper-row">
+            <div>
+              <h2 id="player-count-heading" class="section-title">Players</h2>
+              <p class="hint" id="player-count-hint">Choose 2 to 10 players</p>
+            </div>
+            <div class="stepper" role="group" aria-labelledby="player-count-heading">
+              <button type="button" id="decrease-players" class="stepper-btn" aria-label="Decrease player count">−</button>
+              <output id="player-count-display" class="stepper-value" aria-live="polite">4</output>
+              <button type="button" id="increase-players" class="stepper-btn" aria-label="Increase player count">+</button>
+            </div>
+          </div>
+        </section>
+
+        <fieldset class="card player-names-fieldset">
+          <legend class="section-title">Player Names</legend>
+          <p class="hint">Leave blank to use default names</p>
+          <div id="player-inputs" class="player-inputs"></div>
+        </fieldset>
+
+        <div class="setup-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Start Game</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Active Game Screen -->
+    <main id="game-view" class="view" hidden>
+      <header class="game-header">
+        <div class="total-time-block">
+          <span class="total-time-label">Total Time</span>
+          <span id="total-time-value" class="total-time-value">00:00</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="pause-btn" class="btn btn-secondary" aria-pressed="false" disabled>Pause</button>
+          <button type="button" id="reset-btn" class="btn btn-ghost" aria-label="Reset or start new game">New Game</button>
+        </div>
+      </header>
+
+      <section class="card chart-card" aria-label="Player turn duration chart">
+        <div class="chart-toolbar">
+          <span id="chart-status" class="chart-status" role="status" aria-live="polite">Tap a player to start</span>
+          <div class="segmented-control" role="radiogroup" aria-label="Chart type">
+            <input type="radio" id="chart-pie" name="chart-type" value="pie" class="visually-hidden" checked>
+            <label for="chart-pie" class="segment-label">Pie</label>
+            <input type="radio" id="chart-polygon" name="chart-type" value="polygon" class="visually-hidden">
+            <label for="chart-polygon" class="segment-label">Polygon</label>
+          </div>
+        </div>
+        <div id="chart-container" class="chart-container"></div>
+      </section>
+
+      <section class="players-section" aria-label="Players">
+        <div class="turn-controls">
+          <button type="button" id="next-player-btn" class="btn btn-primary btn-next">
+            <span class="next-player-dot" id="next-player-dot" aria-hidden="true"></span>
+            <span id="next-player-label">Next Player</span>
+            <span class="next-player-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div id="player-grid" class="player-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Modal Confirmation Dialog -->
+  <dialog id="reset-dialog" class="modal-dialog" aria-labelledby="reset-dialog-title" closedby="any">
+    <h1 id="reset-dialog-title" class="dialog-title">End current game?</h1>
+    <p class="dialog-body">Choose whether to reset all timers to zero or return to player setup.</p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+      <button type="submit" value="reset-timers" class="btn btn-secondary">Zero Timers</button>
+      <button type="submit" value="new-game" class="btn btn-danger">New Setup</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
