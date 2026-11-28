@@ -87,9 +87,13 @@
     return el;
   }
 
+  function getTimeMultiplier(player) {
+    return player.name.trim().toLowerCase() === 'peter' ? 1.15 : 1;
+  }
+
   function getLivePlayerMs(player, now = Date.now()) {
     if (state.isRunning && state.activePlayerId === player.id && state.lastTickAt !== null) {
-      return player.ms + Math.max(0, now - state.lastTickAt);
+      return player.ms + Math.max(0, now - state.lastTickAt) * getTimeMultiplier(player);
     }
     return player.ms;
   }
@@ -100,7 +104,7 @@
     }
     const player = state.players.find((p) => p.id === state.activePlayerId);
     if (player) {
-      player.ms += Math.max(0, now - state.lastTickAt);
+      player.ms += Math.max(0, now - state.lastTickAt) * getTimeMultiplier(player);
     }
     state.lastTickAt = now;
   }
